@@ -1,0 +1,12 @@
+{
+  "sku-variant-monitored": {
+    "eventTitle": "Product / SKU Variant Price & Stock Monitored",
+    "eventDescription": "Charged per monitored product or size/color SKU variant extracted with real-time price, compare-at discount percentage, stock availability, and 18-currency USD FX normalization ($0.80 per 1,000 SKUs).",
+    "eventPriceUsd": 0.0008
+  },
+  "price-stock-alert-triggered": {
+    "eventTitle": "Actionable Price-Drop, Markdown or Stockout Alert Triggered",
+    "eventDescription": "Value-based intelligence event charged only when an actionable alert (DISCOUNT_THRESHOLD, PRICE_BELOW_TARGET, OUT_OF_STOCK, or PARTIAL_VARIANT_STOCKOUT) is detected ($1.00 per 1,000 alerts).",
+    "eventPriceUsd": 0.001
+  }
+}

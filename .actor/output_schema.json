@@ -16,6 +16,11 @@
       "type": "string",
       "title": "Webhook & AI Agent Alert Summary JSON (ALERT_SUMMARY.json)",
       "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys/ALERT_SUMMARY.json"
+    },
+    "billingTelemetry": {
+      "type": "string",
+      "title": "Pay-Per-Event Billing & Unit Telemetry (BILLING_TELEMETRY.json)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys/BILLING_TELEMETRY.json"
     }
   }
 }

@@ -8,6 +8,7 @@ from typing import Any
 import httpx
 from apify import Actor
 
+from .billing import PPEBillingManager
 from .monitor import fetch_fx_rates_to_usd, monitor_single_target, normalize_url
 
 DEFAULT_HEADERS = {
@@ -51,6 +52,7 @@ def build_markdown_digest(rows: list[dict[str, Any]], summary: dict[str, Any]) -
 
 async def main() -> None:
     async with Actor:
+        billing = PPEBillingManager("ponderable_zeitgeist/ecommerce-shopify-price-stock-monitor")
         actor_input: dict[str, Any] = await Actor.get_input() or {}
         raw_urls = actor_input.get("startUrls") or [
             {"url": "https://tentree.com/products/nimbus-insulated-rain-jacket-meteorite-black"},
@@ -95,7 +97,11 @@ async def main() -> None:
         async with httpx.AsyncClient(**client_kwargs) as client:
             to_usd_map = await fetch_fx_rates_to_usd(client)
             for idx, tu in enumerate(target_urls, start=1):
-                Actor.log.info(f"[{idx}/{len(target_urls)}] Monitoring storefront/product URL: {tu}")
+                if billing.budget_limit_reached:
+                    break
+                Actor.log.info(
+                    f"[{idx}/{len(target_urls)}] Monitoring storefront/product URL: {tu} (billing={billing.billing_mode})"
+                )
                 extracted = await monitor_single_target(
                     client=client,
                     raw_url=tu,
@@ -112,11 +118,20 @@ async def main() -> None:
                         continue
                     if only_discounted and (row.get("discountPct") or 0.0) <= 0.0:
                         continue
+                    sid = str(row.get("snapshotId") or len(all_rows))
+                    can_cont = await billing.charge_event("sku-variant-monitored", count=1, idempotency_key=f"sku:{sid}")
+                    await Actor.push_data(row)
                     all_rows.append(row)
+                    if can_cont and row.get("alertFlags"):
+                        can_cont = await billing.charge_event(
+                            "price-stock-alert-triggered",
+                            count=1,
+                            idempotency_key=f"alert:{sid}",
+                        )
+                    if not can_cont:
+                        break
 
-        if all_rows:
-            await Actor.push_data(all_rows)
-
+        bill_summary = await billing.flush_telemetry()
         stores = sorted({r["storeDomain"] for r in all_rows})
         in_stock_cnt = sum(1 for r in all_rows if r.get("inStock"))
         oos_cnt = len(all_rows) - in_stock_cnt
@@ -136,6 +151,7 @@ async def main() -> None:
             "discountedCount": disc_cnt,
             "maxDiscountPct": round(max_disc, 2),
             "alertRowCount": len(alert_rows),
+            "billing": bill_summary,
             "triggeredAlertsSample": [
                 {
                     "storeDomain": r["storeDomain"],
@@ -156,5 +172,6 @@ async def main() -> None:
         await Actor.set_value("ALERT_SUMMARY.json", summary)
         await Actor.set_value("PRICE_STOCK_REPORT.md", md_report, content_type="text/markdown; charset=utf-8")
         Actor.log.info(
-            f"Completed monitoring {len(stores)} stores -> {len(all_rows)} SKU rows ({len(alert_rows)} alerts triggered)."
+            f"Completed monitoring {len(stores)} stores -> {len(all_rows)} SKU rows "
+            f"({len(alert_rows)} alerts triggered) [{bill_summary['billingMode']}]."
         )

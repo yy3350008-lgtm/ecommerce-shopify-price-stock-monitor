@@ -42,3 +42,12 @@ Runs in **128–256 MB RAM** via pure async HTTP (`httpx`)—up to **12x cheaper
 - **Competitor Dynamic Repricing**: Schedule hourly/daily runs in Apify and trigger a Make / Zapier / n8n webhook on `ALERT_SUMMARY.json` whenever a competitor drops price by 15%+ or runs out of popular sizes.
 - **Dropshipping & Cross-Border Arbitrage**: Monitor upstream Shopify/DTC supplier inventory (`inStock`, `PARTIAL_VARIANT_STOCKOUT`) before ad spend is wasted on out-of-stock SKUs.
 - **MAP (Minimum Advertised Price) Enforcement**: Set `targetMaxPriceNormalized` to your brand's MAP floor to flag unauthorized retailer discounting automatically.
+
+## Transparent Pay-Per-Event (PPE) Pricing
+
+| Event | Unit Price | Per 1,000 Units | When Charged |
+| --- | --- | --- | --- |
+| `sku-variant-monitored` | `$0.0008` | `$0.80` | Per monitored product / size-color SKU variant with live price, discount & USD FX |
+| `price-stock-alert-triggered` | `$0.001` | `$1.00` | Charged **only** when an actionable discount, target-price, or stockout alert triggers |
+
+Every run writes `BILLING_TELEMETRY.json` to Key-Value Store and strictly honors your Apify `Maximum cost per run` budget cap.
