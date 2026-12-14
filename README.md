@@ -1,0 +1,44 @@
+# Shopify & Cross-Border E-Commerce Price, Stock & Variant Monitor
+
+Ultra-fast, **zero-browser** cross-border e-commerce & Shopify competitor price, SKU variant inventory, discount percentage, and restock alert monitor built for **Amazon/Shopify/TikTok Shop sellers, dropshippers, MAP compliance teams, and AI Pricing / MCP Agents**.
+
+Runs in **128–256 MB RAM** via pure async HTTP (`httpx`)—up to **12x cheaper and faster** than headless browser scrapers.
+
+## Key Capabilities
+
+1. **Native Shopify Storefront JSON Engine (Product, Collection & Full-Store Auto-Discovery)**
+   - Automatically detects Shopify product URLs (`/products/<handle>`), collection URLs (`/collections/<slug>`), and root store domains, extracting complete variant-level JSON (`/products/<handle>.json`, `/products.json`) without rendering JavaScript.
+   - Captures every size/color/material variant (`variantId`, `variantTitle`, `sku`, `barcode`, `price`, `compareAtPrice`, `discountPct`, `inStock`, `inventoryQuantity`, `brand`, `productType`, `tags`, `imageUrl`).
+2. **Universal Global Storefront Fallback (Schema.org JSON-LD + OpenGraph Product Meta)**
+   - Seamlessly monitors **WooCommerce, Magento, BigCommerce, Shoplazza, Squarespace, and custom global DTC storefronts** via `Product`, `ProductGroup`, `Offer`, and `AggregateOffer` structured data plus OpenGraph `product:price:amount` / `og:availability` tags.
+3. **Cross-Border Multi-Currency FX Normalization**
+   - Converts `18+` international storefront currencies (`USD`, `EUR`, `GBP`, `CAD`, `AUD`, `SGD`, `JPY`, `CNY`, `HKD`, `KRW`, `CHF`, `SEK`, `NZD`, `MXN`, `BRL`, `INR`, `AED`) into your chosen `targetCurrency` (default `USD`) using live open FX rates with deterministic offline fallback.
+4. **Automated Price-Drop, Markdown & Stockout Alert Signals**
+   - Emits machine-actionable `alertFlags` (`DISCOUNT_THRESHOLD_HIT`, `PRICE_BELOW_TARGET`, `OUT_OF_STOCK`, `PARTIAL_VARIANT_STOCKOUT`) on every row.
+   - Generates two ready-to-consume Key-Value Store artifacts on every run:
+     - `PRICE_STOCK_REPORT.md` — clean executive Markdown digest for Slack, Discord, Feishu, Email, or LLM/RAG agents.
+     - `ALERT_SUMMARY.json` — structured webhook payload with store-level stockout rates, deepest markdowns, and triggered SKU alerts.
+
+## Example Input
+
+```json
+{
+  "startUrls": [
+    { "url": "https://tentree.com/products/nimbus-insulated-rain-jacket-meteorite-black" },
+    { "url": "https://ugmonk.com" }
+  ],
+  "maxProductsPerStore": 5,
+  "expandVariants": true,
+  "targetCurrency": "USD",
+  "discountAlertThresholdPct": 15,
+  "targetMaxPriceNormalized": 0,
+  "onlyInStock": false,
+  "onlyDiscounted": false
+}
+```
+
+## Typical Automation Workflows
+
+- **Competitor Dynamic Repricing**: Schedule hourly/daily runs in Apify and trigger a Make / Zapier / n8n webhook on `ALERT_SUMMARY.json` whenever a competitor drops price by 15%+ or runs out of popular sizes.
+- **Dropshipping & Cross-Border Arbitrage**: Monitor upstream Shopify/DTC supplier inventory (`inStock`, `PARTIAL_VARIANT_STOCKOUT`) before ad spend is wasted on out-of-stock SKUs.
+- **MAP (Minimum Advertised Price) Enforcement**: Set `targetMaxPriceNormalized` to your brand's MAP floor to flag unauthorized retailer discounting automatically.

@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "name": "ecommerce-shopify-price-stock-monitor",
+  "title": "Shopify & Cross-Border E-Commerce Price & Stock Monitor",
+  "description": "Zero-browser cross-border e-commerce & Shopify price, SKU variant inventory, discount percentage, and restock alert monitor. Extracts multi-variant pricing via Shopify JSON APIs, Schema.org Product JSON-LD, and OpenGraph with USD FX normalization and webhook-ready Markdown/JSON alerts.",
+  "version": "0.0",
+  "buildTag": "latest",
+  "categories": ["ECOMMERCE", "AUTOMATION", "AI", "DEVELOPER_TOOLS"],
+  "minMemoryMbytes": 128,
+  "defaultMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

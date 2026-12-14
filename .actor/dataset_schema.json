@@ -1,0 +1,52 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Cross-Border Price, Variant Stock & Alert Overview",
+      "transformation": {
+        "fields": [
+          "snapshotId",
+          "platform",
+          "storeDomain",
+          "brand",
+          "productTitle",
+          "variantTitle",
+          "sku",
+          "currency",
+          "price",
+          "compareAtPrice",
+          "discountPct",
+          "normalizedCurrency",
+          "priceNormalized",
+          "inStock",
+          "inventoryQuantity",
+          "alertFlags",
+          "productUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "snapshotId": { "label": "Snapshot ID", "format": "text" },
+          "platform": { "label": "Platform", "format": "text" },
+          "storeDomain": { "label": "Store Domain", "format": "text" },
+          "brand": { "label": "Brand / Vendor", "format": "text" },
+          "productTitle": { "label": "Product Title", "format": "text" },
+          "variantTitle": { "label": "Variant / Size", "format": "text" },
+          "sku": { "label": "SKU", "format": "text" },
+          "currency": { "label": "Orig. Currency", "format": "text" },
+          "price": { "label": "Price", "format": "number" },
+          "compareAtPrice": { "label": "Compare-At", "format": "number" },
+          "discountPct": { "label": "Discount %", "format": "number" },
+          "normalizedCurrency": { "label": "Norm. Currency", "format": "text" },
+          "priceNormalized": { "label": "Norm. Price", "format": "number" },
+          "inStock": { "label": "In Stock", "format": "boolean" },
+          "inventoryQuantity": { "label": "Stock Qty", "format": "number" },
+          "alertFlags": { "label": "Alert Flags", "format": "array" },
+          "productUrl": { "label": "Product URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

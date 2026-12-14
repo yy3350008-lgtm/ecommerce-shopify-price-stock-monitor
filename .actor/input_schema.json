@@ -1,0 +1,77 @@
+{
+  "title": "Shopify & Cross-Border E-Commerce Price & Stock Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Product, Collection, or Storefront URLs",
+      "type": "array",
+      "description": "List of Shopify product/collection/store URLs or any global e-commerce product pages (WooCommerce, Magento, BigCommerce, Shoplazza, DTC stores) to monitor for price, discount, and variant stock status.",
+      "editor": "requestListSources",
+      "prefill": [
+        { "url": "https://tentree.com/products/nimbus-insulated-rain-jacket-meteorite-black" },
+        { "url": "https://ugmonk.com" }
+      ]
+    },
+    "maxProductsPerStore": {
+      "title": "Max Products per Store / Collection URL",
+      "type": "integer",
+      "description": "Maximum number of products to extract when a full store homepage or collection URL is provided.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 250
+    },
+    "expandVariants": {
+      "title": "Expand Every SKU / Size / Color Variant",
+      "type": "boolean",
+      "description": "Emit one structured dataset row per product variant (size/color/SKU) so partial size stockouts and variant-specific markdowns are tracked accurately.",
+      "default": true
+    },
+    "targetCurrency": {
+      "title": "Normalized Target Currency (Cross-Border FX)",
+      "type": "string",
+      "description": "ISO 4217 currency code used to normalize multi-currency international storefronts for unified cross-border comparison.",
+      "editor": "select",
+      "default": "USD",
+      "enum": ["USD", "EUR", "GBP", "CAD", "AUD", "SGD", "JPY", "CNY", "HKD"]
+    },
+    "discountAlertThresholdPct": {
+      "title": "Discount Alert Threshold (%)",
+      "type": "integer",
+      "description": "Flag products/variants with DISCOUNT_ALERT when compare-at markdown percentage meets or exceeds this threshold.",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 95
+    },
+    "targetMaxPriceNormalized": {
+      "title": "Optional Target Buy/Alert Price (in Target Currency, 0 = disabled)",
+      "type": "integer",
+      "description": "If greater than 0, triggers PRICE_BELOW_TARGET alert whenever normalized price drops at or below this threshold.",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "onlyInStock": {
+      "title": "Only Keep In-Stock Items",
+      "type": "boolean",
+      "description": "Filter dataset output to items/variants currently available in stock.",
+      "default": false
+    },
+    "onlyDiscounted": {
+      "title": "Only Keep Discounted / On-Sale Items",
+      "type": "boolean",
+      "description": "Filter dataset output to items/variants currently on sale below compare-at price.",
+      "default": false
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Optional Apify Proxy settings for geo-fenced storefronts.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": false
+      }
+    }
+  },
+  "required": ["startUrls"]
+}

@@ -1,0 +1,21 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Shopify & Cross-Border E-Commerce Price & Stock Monitor Output",
+  "properties": {
+    "items": {
+      "type": "string",
+      "title": "Monitored Product & SKU Variant Inventory Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "priceStockReport": {
+      "type": "string",
+      "title": "Markdown Price & Stock Executive Digest (PRICE_STOCK_REPORT.md)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys/PRICE_STOCK_REPORT.md"
+    },
+    "alertSummary": {
+      "type": "string",
+      "title": "Webhook & AI Agent Alert Summary JSON (ALERT_SUMMARY.json)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys/ALERT_SUMMARY.json"
+    }
+  }
+}
