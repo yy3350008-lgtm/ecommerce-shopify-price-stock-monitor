@@ -51,3 +51,44 @@ Runs in **128–256 MB RAM** via pure async HTTP (`httpx`)—up to **12x cheaper
 | `price-stock-alert-triggered` | `$0.001` | `$1.00` | Charged **only** when an actionable discount, target-price, or stockout alert triggers |
 
 Every run writes `BILLING_TELEMETRY.json` to Key-Value Store and strictly honors your Apify `Maximum cost per run` budget cap.
+
+## Quick Start: API & MCP Agent Integration
+
+### 1. Call via Python (`apify-client`)
+```python
+from apify_client import ApifyClient
+
+client = ApifyClient("YOUR_APIFY_API_TOKEN")
+run = client.actor("ponderable_zeitgeist/ecommerce-shopify-price-stock-monitor").call(run_input={
+  "startUrls": [
+    {
+      "url": "https://allbirds.com/products/mens-tree-runners"
+    }
+  ],
+  "targetCurrency": "USD",
+  "discountAlertThresholdPct": 10
+})
+
+for item in client.dataset(run["defaultDatasetId"]).iterate_items():
+    print(item)
+```
+
+### 2. Connect directly to Claude Desktop, Cursor, or Windsurf via Apify MCP
+Every input field is strictly typed for zero-hallucination AI Agent tool calling via `https://mcp.apify.com`:
+```json
+{
+  "mcpServers": {
+    "apify-ecommerce-shopify-price-stock-monitor": {
+      "url": "https://mcp.apify.com/sse?actors=ponderable_zeitgeist/ecommerce-shopify-price-stock-monitor",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
+```
+
+### 3. Scheduled Automation & Custom Enterprise Pipelines
+- **n8n / Make / Zapier Webhooks**: Pair with Apify Schedules to push structured JSON alerts directly into Slack, HubSpot, Salesforce, Clay, or Airtable.
+- **Search Tags**: Shopify product scraper, e-commerce price & stock availability monitor, SKU size/color variant inventory tracker, competitor price drop & restock webhook API.
+

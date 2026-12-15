@@ -9,8 +9,20 @@
       "description": "List of Shopify product/collection/store URLs or any global e-commerce product pages (WooCommerce, Magento, BigCommerce, Shoplazza, DTC stores) to monitor for price, discount, and variant stock status.",
       "editor": "requestListSources",
       "prefill": [
-        { "url": "https://tentree.com/products/nimbus-insulated-rain-jacket-meteorite-black" },
-        { "url": "https://ugmonk.com" }
+        {
+          "url": "https://tentree.com/products/nimbus-insulated-rain-jacket-meteorite-black"
+        },
+        {
+          "url": "https://ugmonk.com"
+        }
+      ],
+      "default": [
+        {
+          "url": "https://tentree.com/products/nimbus-insulated-rain-jacket-meteorite-black"
+        },
+        {
+          "url": "https://ugmonk.com"
+        }
       ]
     },
     "maxProductsPerStore": {
@@ -33,7 +45,17 @@
       "description": "ISO 4217 currency code used to normalize multi-currency international storefronts for unified cross-border comparison.",
       "editor": "select",
       "default": "USD",
-      "enum": ["USD", "EUR", "GBP", "CAD", "AUD", "SGD", "JPY", "CNY", "HKD"]
+      "enum": [
+        "USD",
+        "EUR",
+        "GBP",
+        "CAD",
+        "AUD",
+        "SGD",
+        "JPY",
+        "CNY",
+        "HKD"
+      ]
     },
     "discountAlertThresholdPct": {
       "title": "Discount Alert Threshold (%)",
@@ -73,5 +95,7 @@
       }
     }
   },
-  "required": ["startUrls"]
+  "required": [
+    "startUrls"
+  ]
 }
