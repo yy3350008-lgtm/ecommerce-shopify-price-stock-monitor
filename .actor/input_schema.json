@@ -31,7 +31,8 @@
       "description": "Maximum number of products to extract when a full store homepage or collection URL is provided.",
       "default": 5,
       "minimum": 1,
-      "maximum": 250
+      "maximum": 250,
+      "prefill": 25
     },
     "expandVariants": {
       "title": "Expand Every SKU / Size / Color Variant",
@@ -55,7 +56,8 @@
         "JPY",
         "CNY",
         "HKD"
-      ]
+      ],
+      "prefill": "USD"
     },
     "discountAlertThresholdPct": {
       "title": "Discount Alert Threshold (%)",
@@ -63,7 +65,8 @@
       "description": "Flag products/variants with DISCOUNT_ALERT when compare-at markdown percentage meets or exceeds this threshold.",
       "default": 15,
       "minimum": 1,
-      "maximum": 95
+      "maximum": 95,
+      "prefill": 15
     },
     "targetMaxPriceNormalized": {
       "title": "Optional Target Buy/Alert Price (in Target Currency, 0 = disabled)",

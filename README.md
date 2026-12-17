@@ -2,6 +2,8 @@
 
 Extract **Shopify & global DTC product prices, size/color SKU stock availability, discount percentages, 18-currency USD FX prices, and webhook-ready markdown/restock alerts** at **$0.80 per 1,000 SKUs** — using pure async HTTP (`128–256 MB` RAM, **zero headless browser overhead**, up to 12x faster than Puppeteer/Playwright scrapers).
 
+> **Free Tier & Zero-Key Local CLI**: Apify's **$5.00/mo free Starter credit** monitors **6,250 Shopify SKU variants/month** (the prefilled 1-Click test costs **~$0.02**). Testing one Shopify store inside Claude Code or Cursor? Run `uvx shopify-price-ai-seo-mcp` (`v0.3.1` on Official MCP Registry) with zero API key, then schedule multi-store alerts here.
+
 > **Zero-Config 1-Click Test**: Click **Start** with the default input to extract live multi-variant SKU pricing, inventory flags, and `PRICE_STOCK_REPORT.md` in under 5 seconds.
 
 ## Real Output Sample (Dataset Row + Preview Table)
@@ -93,3 +95,8 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
 ```
 
 Connect directly to **Claude Desktop, Cursor, Windsurf, or n8n** via Apify MCP (`https://mcp.apify.com/sse?actors=ponderable_zeitgeist/ecommerce-shopify-price-stock-monitor`).
+
+### 1-Command Claude Code CLI Setup
+```bash
+claude mcp add --transport sse apify-ecommerce-shopify-price-stock-monitor "https://mcp.apify.com/sse?actors=ponderable_zeitgeist/ecommerce-shopify-price-stock-monitor" --header "Authorization: Bearer YOUR_APIFY_API_TOKEN"
+```
