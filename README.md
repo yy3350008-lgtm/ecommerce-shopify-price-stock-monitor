@@ -1,4 +1,4 @@
-# Shopify Product, Price, Stock & SKU Variant Scraper
+# Shopify Price, Stock & Product Variant Scraper
 
 Extract **Shopify & global DTC product prices, size/color SKU stock availability, discount percentages, 18-currency USD FX prices, and webhook-ready markdown/restock alerts** at **$0.80 per 1,000 SKUs** — using pure async HTTP (`128–256 MB` RAM, **zero headless browser overhead**, up to 12x faster than Puppeteer/Playwright scrapers).
 
@@ -29,7 +29,7 @@ Extract **Shopify & global DTC product prices, size/color SKU stock availability
   "compareAtPrice": 228.0,
   "discountPct": 30.0,
   "currency": "CAD",
-  "targetCurrency": "USD",
+  "normalizedCurrency": "USD",
   "priceNormalized": 114.91,
   "inStock": true,
   "inventoryQuantity": 14,
@@ -64,7 +64,7 @@ Every run also saves two ready-to-send artifacts in Apify Key-Value Store:
   ],
   "maxProductsPerStore": 5,
   "expandVariants": true,
-  "targetCurrency": "USD",
+  "normalizedCurrency": "USD",
   "discountAlertThresholdPct": 15,
   "targetMaxPriceNormalized": 0,
   "onlyInStock": false,
@@ -87,7 +87,7 @@ from apify_client import ApifyClient
 client = ApifyClient("YOUR_APIFY_API_TOKEN")
 run = client.actor("ponderable_zeitgeist/ecommerce-shopify-price-stock-monitor").call(run_input={
     "startUrls": [{"url": "https://allbirds.com/products/mens-tree-runners"}],
-    "targetCurrency": "USD",
+    "normalizedCurrency": "USD",
     "discountAlertThresholdPct": 10,
 })
 for item in client.dataset(run["defaultDatasetId"]).iterate_items():

@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "ecommerce-shopify-price-stock-monitor",
-  "title": "Shopify Product, Price, Stock & SKU Variant Scraper",
-  "description": "Extract Shopify & DTC product prices, SKU size/color stock, discounts & 18-currency USD FX ($0.80/1K, no browser). Auto-discovers /products.json, collections & Schema.org JSON-LD with restock/markdown webhook alerts. Try free!",
+  "title": "Shopify Price, Stock & Product Variant Scraper",
+  "description": "Fast HTTP Shopify & DTC price, inventory & SKU variant scraper ($0.80/1K SKUs — 6,250 free/mo on Apify Starter). Auto-discovers /products.json, collections & Schema.org JSON-LD with 18-currency USD FX normalization and MAP/restock webhook alerts.",
   "version": "0.0",
   "buildTag": "latest",
   "categories": [
